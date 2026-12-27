@@ -1,49 +1,44 @@
-# Vibe Coding Platform
+# Osmium
 
-An end-to-end coding platform where users enter text prompts and an AI agent generates full-stack applications in a sandboxed environment with live preview, file explorer, and command logs.
+Describe an app and an AI agent builds it in a sandbox, with a live preview, file explorer and command logs.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?demo-description=A+full-stack+coding+platform+built+with+Vercel%27s+AI+Cloud%2C+AI+SDK%2C+and+Next.js.&demo-image=https%3A%2F%2Fassets.vercel.com%2Fimage%2Fupload%2Fv1754588832%2FOSSvibecodingplatform%2Fscreenshot.png&demo-title=Vibe+Coding+Platform&demo-url=https%3A%2F%2Fvercel.fyi%2Fvibes&project-name=Vibe+Coding+Platform&repository-name=vibe-coding-platform&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fexamples%2Ftree%2Fmain%2Fapps%2Fvibe-coding-platform&from=vibe-coding-platform-app)
+> Based on Vercel's open-source [vibe coding platform](https://github.com/vercel/examples/tree/main/apps/vibe-coding-platform) template.
 
 ## Features
 
-- Multi-model support via AI Gateway (Claude, GPT, Grok)
-- Secure code execution with Vercel Sandbox
-- Real-time live preview of generated apps
-- File explorer for browsing project files
-- Command logs and error monitoring
-- One-click deploy to Vercel
+- Choose from several models through Vercel AI Gateway
+- Generated code runs in an isolated Vercel Sandbox
+- Live preview, file explorer and command logs
+- Error monitoring that can feed problems back to the agent
 
-## Tech Stack
+## Built with
 
-- [Next.js](https://nextjs.org) with Turbopack
-- [AI SDK](https://ai-sdk.dev) v6
-- [Vercel AI Gateway](https://vercel.com/docs/ai-gateway)
-- [Vercel Sandbox](https://vercel.com/docs/vercel-sandbox)
-- [Tailwind CSS](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com)
+Next.js 16, React 19, TypeScript, AI SDK, Vercel AI Gateway, Vercel Sandbox, Tailwind CSS
 
-## Getting Started
-
-### Run Locally
+## Getting started
 
 ```bash
-pnpm install
-pnpm dev
+git clone https://github.com/kunal-shetty/osmium.git
+cd osmium
+npm install
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Supported Models
+## Project structure
 
-- Claude Opus 4.6
-- Claude Sonnet 4.6
-- GPT-5.3 Codex
-- Grok 4.1 Reasoning
+| Path | Contents |
+| --- | --- |
+| `ai/tools` | Tools the agent can call |
+| `app/api` | Chat, model, error and sandbox routes |
+| `components` | Chat, preview, file explorer and logs |
 
-## Deploy
+## Credentials
 
-Click the deploy button above or run:
+The app needs access to Vercel AI Gateway and Vercel Sandbox. The simplest way is to link a Vercel project and pull its environment:
 
 ```bash
-vc deploy
+vercel link
+vercel env pull
 ```
